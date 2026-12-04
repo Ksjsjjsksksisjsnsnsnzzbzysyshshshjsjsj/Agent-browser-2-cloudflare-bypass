@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#191715">
+  <title>NullFlare</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main class="action-page" aria-label="NullFlare controls">
+    <header class="brand-bar">
+      <img class="watermark" alt="NullFlare" src="watermark.png">
+    </header>
+    <div class="page-content">
+      <section id="status-card" class="status-card" data-enabled="true">
+        <div class="status-copy">
+          <span id="live-status" class="live-status"><i aria-hidden="true"></i><span>ACTIVE</span></span>
+          <h1 id="status-title">Automatic clicking is on</h1>
+          <p id="status-description">When a supported Turnstile checkbox appears, NullFlare will click it immediately.</p>
+        </div>
+        <label class="master-switch" for="enabled-toggle">
+          <input id="enabled-toggle" type="checkbox" role="switch" aria-label="Enable automatic clicking" checked disabled>
+          <span class="switch-track" aria-hidden="true"><i></i></span>
+          <span id="switch-label" class="switch-label">On</span>
+        </label>
+      </section>
+      <section class="delay-card" aria-labelledby="delay-title">
+        <div class="card-heading">
+          <span class="heading-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg></span>
+          <div><h2 id="delay-title">Click delay</h2><p>How long NullFlare waits after finding a checkbox.</p></div>
+          <label class="delay-field" for="delay-number"><input id="delay-number" type="number" min="0" max="10000" value="0" disabled><span>ms</span></label>
+        </div>
+        <div class="range-block">
+          <input id="delay-range" class="delay-range" type="range" min="0" max="10000" step="50" value="0" aria-label="Click delay in milliseconds" disabled>
+          <div class="range-labels" aria-hidden="true"><span>Instant</span><strong>Drag to adjust</strong><span>10 seconds</span></div>
+        </div>
+        <div class="preset-grid" role="group" aria-label="Delay presets">
+          <button type="button" data-delay="0" disabled><strong>Instant</strong><span>0 ms</span></button>
+          <button type="button" data-delay="250" disabled><strong>Quick</strong><span>250 ms</span></button>
+          <button type="button" data-delay="500" disabled><strong>Balanced</strong><span>500 ms</span></button>
+          <button type="button" data-delay="1000" disabled><strong>Relaxed</strong><span>1 sec</span></button>
+        </div>
+      </section>
+      <section class="explanation-card" aria-labelledby="how-title">
+        <h2 id="how-title">What happens when it’s on?</h2>
+        <ol>
+          <li><span>1</span><div><strong>Detect</strong><small>Find a supported checkbox</small></div></li>
+          <li><span>2</span><div><strong>Wait</strong><small>Use your selected delay</small></div></li>
+          <li><span>3</span><div><strong>Click</strong><small>Interact automatically</small></div></li>
+        </ol>
+      </section>
+      <section class="support-row" aria-label="Support">
+        <div><strong>Connect with us</strong><span>Get support by email or join the community.</span></div>
+        <a href="mailto:contact@byteashen.com" aria-label="Email support"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>Email support</a>
+        <a href="https://discord.gg/6FX6WKTAwd" target="_blank" rel="noopener noreferrer" aria-label="Join the community Discord"><svg class="discord-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5c-.2.4-.4.9-.6 1.2a18.3 18.3 0 0 0-5.5 0c-.2-.4-.4-.9-.6-1.2a19.7 19.7 0 0 0-4.9 1.5C.7 9 .1 13.5.3 17.9a19.8 19.8 0 0 0 6 3c.5-.6.9-1.3 1.2-2a13 13 0 0 1-1.9-.9l.4-.3a14 14 0 0 0 12 0l.4.3c-.6.4-1.2.7-1.9.9.4.7.8 1.4 1.2 2a19.8 19.8 0 0 0 6-3c.4-5.2-.9-9.7-3.6-13.5ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4c1.2 0 2.2 1.1 2.2 2.4S9.2 15.3 8 15.3Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4c1.2 0 2.2 1.1 2.2 2.4s-1 2.4-2.2 2.4Z"></path></svg>Community Discord</a>
+      </section>
+    </div>
+    <footer class="footer">
+      <a class="author-link" href="https://byteashen.com/" target="_blank" rel="noopener noreferrer" aria-label="Built by ByteAshen"><span>BUILT BY</span><img class="author-mark" src="byteashen.png" alt=""></a>
+      <span id="version" class="footer-version">v1.0.0</span>
+      <span id="save-status" class="save-state" data-state="saved" role="status" aria-live="polite"><i aria-hidden="true"></i><span>SAVED</span></span>
+    </footer>
+  </main>
+</body>
+</html>
